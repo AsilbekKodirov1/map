@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #060608;
+    --bg-secondary: #0c0c10;
+    --bg-card: rgba(16, 16, 20, 0.85);
+    --bg-card-hover: rgba(24, 24, 30, 0.95);
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-bright: rgba(249, 115, 22, 0.5);
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --accent: #f97316;
+    --accent-soft: rgba(249, 115, 22, 0.14);
+    --glow-color: rgba(249, 115, 22, 0.35);
+  }
+
+  html.minimal {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --bg-card: #ffffff;
+    --bg-card-hover: #fafafa;
+    --border-subtle: rgba(9, 9, 11, 0.09);
+    --border-bright: rgba(249, 115, 22, 0.45);
+    --text-primary: #09090b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+    --accent: #ea580c;
+    --accent-soft: rgba(234, 88, 12, 0.09);
+    --glow-color: rgba(234, 88, 12, 0.12);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+}
+
+/* Video 1 Exact Glowing Radial Arc Effect (Deep Black + Warm Orange/Amber) */
+.hero-arc-glow {
+  position: relative;
+}
+
+.hero-arc-glow::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -26px;
+  transform: translateX(-50%);
+  width: min(980px, 94vw);
+  height: 230px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(249, 115, 22, 0.72) 0%,
+    rgba(234, 88, 12, 0.32) 38%,
+    rgba(6, 6, 8, 0) 74%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+html.minimal .hero-arc-glow::before {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(249, 115, 22, 0.16) 0%,
+    rgba(251, 146, 60, 0.08) 42%,
+    rgba(255, 255, 255, 0) 74%
+  );
+}
+
+.hero-arc-ring {
+  position: relative;
+  border-top: 2px solid rgba(251, 146, 60, 0.85);
+  box-shadow:
+    0 -18px 60px -6px rgba(249, 115, 22, 0.55),
+    0 -3px 20px rgba(251, 146, 60, 0.45),
+    inset 0 2px 30px rgba(249, 115, 22, 0.16);
+}
+
+html.minimal .hero-arc-ring {
+  border-top: 2px solid rgba(249, 115, 22, 0.45);
+  box-shadow:
+    0 -12px 36px -8px rgba(249, 115, 22, 0.14),
+    0 20px 45px -15px rgba(9, 9, 11, 0.08);
+}
+
+/* Scroll-Reveal Animation */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px) scale(0.985);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Interactive Card Spotlight Border */
+.glow-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(18px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease,
+              background-color 0.35s ease;
+}
+
+.glow-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-bright);
+  box-shadow: 0 22px 48px -16px var(--glow-color);
+  transform: translateY(-2px);
+}
+
+/* Marquee Animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Card Opening Carousel Transitions */
+@keyframes bgReveal {
+  0% {
+    opacity: 0.45;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-bg-reveal {
+  animation: bgReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes textSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-text-slide {
+  animation: textSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
